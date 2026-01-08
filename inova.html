@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inova Construção - Materiais de Construção Premium</title>
+  <style>
+    :root {
+      --preto: #0a0a0a;
+      --dourado: #d4af37;
+      --dourado-escuro: #b8941f;
+      --cinza-escuro: #1a1a1a;
+      --cinza: #2a2a2a;
+      --cinza-claro: #3a3a3a;
+      --branco: #ffffff;
+      --verde: #10b981;
+      --vermelho: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--preto) 0%, var(--cinza-escuro) 100%);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--dourado);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--preto);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    header h1 {
+      color: var(--dourado);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--branco);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a:hover {
+      color: var(--dourado);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--dourado);
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 24px;
+      transition: transform 0.3s;
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.1);
+      color: var(--dourado);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--vermelho);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--preto) 0%, var(--cinza-escuro) 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600') center/cover;
+      opacity: 0.2;
+      animation: zoom 20s infinite alternate;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 40px;
+    }
+
+    .hero h2 {
+      font-size: 56px;
+      color: var(--dourado);
+      margin-bottom: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero p {
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out 0.2s backwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+      color: var(--preto);
+      padding: 16px 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--dourado);
+      color: var(--dourado);
+    }
+
+    /* CATEGORIAS */
+    .categorias {
+      padding: 80px 5%;
+      background: var(--cinza-escuro);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 40px;
+      color: var(--dourado);
+      margin-bottom: 50px;
+      font-weight: 700;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: var(--cinza);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .cat-card:hover {
+      border-color: var(--dourado);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .cat-card.active {
+      border-color: var(--dourado);
+      background: var(--cinza-claro);
+    }
+
+    .cat-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .cat-card h3 {
+      color: var(--dourado);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* PRODUTOS */
+    .produtos-section {
+      padding: 80px 5%;
+      background: var(--preto);
+    }
+
+    .filtros {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 45px 12px 20px;
+      background: var(--cinza);
+      border: 2px solid var(--cinza-claro);
+      border-radius: 8px;
+      color: var(--branco);
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--dourado);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dourado);
+      font-size: 18px;
+    }
+
+    .sort-box select {
+      padding: 12px 20px;
+      background: var(--cinza);
+      border: 2px solid var(--cinza-claro);
+      border-radius: 8px;
+      color: var(--branco);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .produto-card {
+      background: var(--cinza-escuro);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .produto-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--dourado);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+
+    .produto-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--verde);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 1;
+    }
+
+    .produto-img {
+      height: 200px;
+      background: var(--cinza);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: var(--dourado);
+      border-bottom: 2px solid var(--cinza-claro);
+    }
+
+    .produto-info {
+      padding: 25px;
+    }
+
+    .produto-info h4 {
+      color: var(--dourado);
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .produto-info p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+
+    .produto-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .preco {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dourado);
+    }
+
+    .estoque {
+      font-size: 13px;
+      color: var(--verde);
+    }
+
+    .produto-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background: var(--dourado);
+      color: var(--preto);
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-add:hover {
+      background: var(--dourado-escuro);
+      transform: scale(1.05);
+    }
+
+    /* MODAL CARRINHO */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--cinza-escuro);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 2px solid var(--dourado);
+      animation: slideIn 0.3s;
+    }
+
+    @keyframes slideIn {
+      from { 
+        opacity: 0;
+        transform: translate(-50%, -60%);
+      }
+      to { 
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--cinza);
+    }
+
+    .modal-header h3 {
+      color: var(--dourado);
+      font-size: 28px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--branco);
+      font-size: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+      color: var(--dourado);
+      transform: rotate(90deg);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: var(--cinza);
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .cart-item-info h4 {
+      color: var(--dourado);
+      margin-bottom: 5px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      background: var(--cinza-claro);
+      border: none;
+      color: var(--branco);
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .qty-btn:hover {
+      background: var(--dourado);
+      color: var(--preto);
+    }
+
+    .cart-total {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid var(--cinza);
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--dourado);
+      text-align: right;
+    }
+
+    .payment-section {
+      margin-top: 30px;
+    }
+
+    .payment-section h4 {
+      color: var(--dourado);
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .payment-option {
+      background: var(--cinza);
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .payment-option:hover {
+      border-color: var(--dourado);
+    }
+
+    .payment-option input {
+      margin-right: 8px;
+    }
+
+    /* ADMIN */
+    .admin-section {
+      padding: 80px 5%;
+      background: var(--cinza-escuro);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .admin-card {
+      background: var(--cinza);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid var(--dourado);
+    }
+
+    .admin-card h4 {
+      color: var(--dourado);
+      font-size: 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cinza-claro);
+    }
+
+    .stat-value {
+      font-weight: bold;
+      color: var(--dourado);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--preto);
+      padding: 60px 5%;
+      border-top: 3px solid var(--dourado);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-section h3 {
+      color: var(--dourado);
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: #ccc;
+      line-height: 2;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-section a:hover {
+      color: var(--dourado);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid var(--cinza);
+      color: #999;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 36px;
+      }
+      
+      nav {
+        gap: 15px;
+      }
+      
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">IC</div>
+      <h1>INOVA CONSTRUÇÃO</h1>
+    </div>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <div class="cart-icon" onclick="abrirCarrinho()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h2>Construindo o Futuro com Excelência</h2>
+      <p>Materiais de construção premium, entrega rápida e atendimento especializado para sua obra</p>
+      <button class="btn" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">
+        Explorar Produtos
+      </button>
+    </div>
+  </section>
+
+  <section class="categorias">
+    <h2 class="section-title">Categorias</h2>
+    <div class="cat-grid">
+      <div class="cat-card active" onclick="filtrarCategoria('todos')">
+        <div class="cat-icon">🏗️</div>
+        <h3>Todos</h3>
+      </div>
+      <div class="cat-card" onclick="filtrarCategoria('estrutural')">
+        <div class="cat-icon">🧱</div>
+        <h3>Estrutural</h3>
+      </div>
+      <div class="cat-card" onclick="filtrarCategoria('acabamento')">
+        <div class="cat-icon">🎨</div>
+        <h3>Acabamento</h3>
+      </div>
+      <div class="cat-card" onclick="filtrarCategoria('ferramentas')">
+        <div class="cat-icon">🔨</div>
+        <h3>Ferramentas</h3>
+      </div>
+      <div class="cat-card" onclick="filtrarCategoria('hidraulica')">
+        <div class="cat-icon">🚰</div>
+        <h3>Hidráulica</h3>
+      </div>
+      <div class="cat-card" onclick="filtrarCategoria('eletrica')">
+        <div class="cat-icon">⚡</div>
+        <h3>Elétrica</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="produtos-section" id="produtos">
+    <h2 class="section-title">Nossos Produtos</h2>
+    
+    <div class="filtros">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar produtos..." onkeyup="buscarProdutos()">
+        <span class="search-icon">🔍</span>
+      </div>
+      <div class="sort-box">
+        <select onchange="ordenarProdutos(this.value)">
+          <option value="nome">Ordenar por: Nome</option>
+          <option value="menor">Menor Preço</option>
+          <option value="maior">Maior Preço</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="produtos-grid" id="produtosGrid"></div>
+  </section>
+
+  <section class="admin-section" id="admin" style="display:none;">
+    <h2 class="section-title">Painel Administrativo</h2>
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h4>📦 Controle de Estoque</h4>
+        <div class="stat-item">
+          <span>Total de Produtos</span>
+          <span class="stat-value">18 itens</span>
+        </div>
+        <div class="stat-item">
+          <span>Estoque Baixo</span>
+          <span class="stat-value">3 itens</span>
+        </div>
+        <div class="stat-item">
+          <span>Valor Total</span>
+          <span class="stat-value">R$ 145.280,00</span>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h4>💰 Financeiro</h4>
+        <div class="stat-item">
+          <span>Vendas Hoje</span>
+          <span class="stat-value">R$ 4.580,00</span>
+        </div>
+        <div class="stat-item">
+          <span>Vendas Mês</span>
+          <span class="stat-value">R$ 68.450,00</span>
+        </div>
+        <div class="stat-item">
+          <span>Vendas Ano</span>
+          <span class="stat-value">R$ 524.800,00</span>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h4>📊 Estatísticas</h4>
+        <div class="stat-item">
+          <span>Pedidos Hoje</span>
+          <span class="stat-value">12</span>
+        </div>
+        <div class="stat-item">
+          <span>Pedidos Mês</span>
+          <span class="stat-value">287</span>
+        </div>
+        <div class="stat-item">
+          <span>Clientes Ativos</span>
+          <span class="stat-value">543</span>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h4>🚚 Logística</h4>
+        <div class="stat-item">
+          <span>Entregas Pendentes</span>
+          <span class="stat-value">8</span>
+        </div>
+        <div class="stat-item">
+          <span>Em Transporte</span>
+          <span class="stat-value">15</span>
+        </div>
+        <div class="stat-item">
+          <span>Entregues Hoje</span>
+          <span class="stat-value">23</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Sobre Nós</h3>
+        <p>Há mais de 15 anos no mercado, oferecendo os melhores materiais de construção com qualidade premium e atendimento diferenciado.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Links Rápidos</h3>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#" onclick="abrirAdmin()">Área Administrativa</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contato</h3>
+        <p>📞 (99) 99999-9999</p>
+        <p>✉️ contato@inovaconstrucao.com</p>
+        <p>📍 - BR</p>
+      </div>
+      <div class="footer-section">
+        <h3>Horário de Atendimento</h3>
+        <p>Segunda a Sexta: 7h - 18h</p>
+        <p>Sábado: 7h - 13h</p>
+        <p>Domingo: Fechado</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Inova Construção - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- MODAL CARRINHO -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Seu Carrinho</h3>
+        <button class="close-btn" onclick="fecharCarrinho()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        Total: R$ <span id="cartTotal">0.00</span>
+      </div>
+      <div class="payment-section">
+        <h4>Forma de Pagamento</h4>
+        <div class="payment-grid">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="pix" checked>
+            💸 Pix
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="credito">
+            💳 Crédito
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="boleto">
+            🧾 Boleto
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="transferencia">
+            🏦 Transferência
+          </label>
+        </div>
+        <button class="btn" style="width:100%;" onclick="finalizarPedido()">
+          Finalizar Pedido via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const produtos = [
+      { id: 1, nome: 'Laje Treliçada', preco: 120.00, categoria: 'estrutural', unidade: 'm²', estoque: 120, badge: 'Destaque' },
+      { id: 2, nome: 'Bloco de Concreto', preco: 6.50, categoria: 'estrutural', unidade: 'un', estoque: 980 },
+      { id: 3, nome: 'Cimento CP II', preco: 38.00, categoria: 'estrutural', unidade: 'saco', estoque: 340, badge: 'Mais Vendido' },
+      { id: 4, nome: 'Areia Lavada', preco: 85.00, categoria: 'estrutural', unidade: 'm³', estoque: 45 },
+      { id: 5, nome: 'Brita 1', preco: 95.00, categoria: 'estrutural', unidade: 'm³', estoque: 38 },
+      { id: 6, nome: 'Ferro 10mm', preco: 48.00, categoria: 'estrutural', unidade: 'barra', estoque: 250 },
+      { id: 7, nome: 'Cerâmica 45x45', preco: 32.00, categoria: 'acabamento', unidade: 'm²', estoque: 180, badge: 'Promoção' },
+      { id: 8, nome: 'Porcelanato 60x60', preco: 68.00, categoria: 'acabamento', unidade: 'm²', estoque: 95 },
+      { id: 9, nome: 'Tinta Acrílica 18L', preco: 185.00, categoria: 'acabamento', unidade: 'galão', estoque: 67 },
+      { id: 10, nome: 'Massa Corrida 25kg', preco: 42.00, categoria: 'acabamento', unidade: 'saco', estoque: 120 },
+      { id: 11, nome: 'Furadeira Impacto', preco: 280.00, categoria: 'ferramentas', unidade: 'un', estoque: 15, badge: 'Novo' },
+      { id: 12, nome: 'Betoneira 400L', preco: 1850.00, categoria: 'ferramentas', unidade: 'un', estoque: 8 },
+      { id: 13, nome: 'Kit Ferramentas', preco: 320.00, categoria: 'ferramentas', unidade: 'kit', estoque: 25 },
+      { id: 14, nome: 'Cano PVC 100mm', preco: 28.00, categoria: 'hidraulica', unidade: 'barra', estoque: 145 },
+      { id: 15, nome: 'Registro Pressão 1"', preco: 42.00, categoria: 'hidraulica', unidade: 'un', estoque: 78 },
+      { id: 16, nome: 'Caixa D\'água 1000L', preco: 580.00, categoria: 'hidraulica', unidade: 'un', estoque: 12 },
+      { id: 17, nome: 'Fio 2,5mm 100m', preco: 165.00, categoria: 'eletrica', unidade: 'rolo', estoque: 34 },
+      { id: 18, nome: 'Disjuntor 40A', preco: 28.00, categoria: 'eletrica', unidade: 'un', estoque: 92 }
+    ];
+
+    let carrinho = [];
+    let categoriaAtual = 'todos';
+
+    function renderProdutos(produtosParaRender = produtos) {
+      const grid = document.getElementById('produtosGrid');
+      grid.innerHTML = '';
+
+      produtosParaRender.forEach(produto => {
+        const card = document.createElement('div');
+        card.className = 'produto-card';
+        card.innerHTML = `
+          ${produto.badge ? `<div class="produto-badge">${produto.badge}</div>` : ''}
+          <div class="produto-img">🏗️</div>
+          <div class="produto-info">
+            <h4>${produto.nome}</h4>
+            <p>Produto de alta qualidade para sua obra</p>
+            <div class="produto-meta">
+              <div class="preco">R$ ${produto.preco.toFixed(2)}</div>
+              <div class="estoque">✓ ${produto.estoque} em estoque</div>
+            </div>
+            <div class="produto-actions">
+              <button class="btn-add" onclick="adicionarCarrinho(${produto.id})">
+                Adicionar ao Carrinho
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrarCategoria(categoria) {
+      categoriaAtual = categoria;
+      
+      document.querySelectorAll('.cat-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      event.target.closest('.cat-card').classList.add('active');
+
+      if (categoria === 'todos') {
+        renderProdutos(produtos);
+      } else {
+        const filtrados = produtos.filter(p => p.categoria === categoria);
+        renderProdutos(filtrados);
+      }
+    }
+
+    function buscarProdutos() {
+      const termo = document.getElementById('searchInput').value.toLowerCase();
+      const filtrados = produtos.filter(p => 
+        p.nome.toLowerCase().includes(termo) &&
+        (categoriaAtual === 'todos' || p.categoria === categoriaAtual)
+      );
+      renderProdutos(filtrados);
+    }
+
+    function ordenarProdutos(tipo) {
+      let ordenados = [...produtos];
+      
+      if (tipo === 'menor') {
+        ordenados.sort((a, b) => a.preco - b.preco);
+      } else if (tipo === 'maior') {
+        ordenados.sort((a, b) => b.preco - a.preco);
+      } else {
+        ordenados.sort((a, b) => a.nome.localeCompare(b.nome));
+      }
+      
+      renderProdutos(ordenados);
+    }
+
+    function adicionarCarrinho(id) {
+      const produto = produtos.find(p => p.id === id);
+      const itemExiste = carrinho.find(i => i.id === id);
+
+      if (itemExiste) {
+        itemExiste.quantidade++;
+      } else {
+        carrinho.push({ ...produto, quantidade: 1 });
+      }
+
+      atualizarCarrinho();
+      
+      // Feedback visual
+      const btn = event.target;
+      const textoOriginal = btn.textContent;
+      btn.textContent = '✓ Adicionado!';
+      btn.style.background = '#10b981';
+      setTimeout(() => {
+        btn.textContent = textoOriginal;
+        btn.style.background = '';
+      }, 1000);
+    }
+
+    function atualizarCarrinho() {
+      const count = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+      document.getElementById('cartCount').textContent = count;
+      
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+
+      if (carrinho.length === 0) {
+        cartItems.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">Carrinho vazio</p>';
+      } else {
+        carrinho.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+            <div class="cart-item-info">
+              <h4>${item.nome}</h4>
+              <p>R$ ${item.preco.toFixed(2)} / ${item.unidade}</p>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="diminuirQtd(${item.id})">-</button>
+              <span style="min-width:30px;text-align:center;">${item.quantidade}</span>
+              <button class="qty-btn" onclick="aumentarQtd(${item.id})">+</button>
+              <button class="qty-btn" onclick="removerItem(${item.id})" style="background:#ef4444;margin-left:10px;">🗑️</button>
+            </div>
+          `;
+          cartItems.appendChild(div);
+        });
+      }
+
+      const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+      document.getElementById('cartTotal').textContent = total.toFixed(2);
+    }
+
+    function aumentarQtd(id) {
+      const item = carrinho.find(i => i.id === id);
+      if (item) {
+        item.quantidade++;
+        atualizarCarrinho();
+      }
+    }
+
+    function diminuirQtd(id) {
+      const item = carrinho.find(i => i.id === id);
+      if (item && item.quantidade > 1) {
+        item.quantidade--;
+        atualizarCarrinho();
+      }
+    }
+
+    function removerItem(id) {
+      carrinho = carrinho.filter(i => i.id !== id);
+      atualizarCarrinho();
+    }
+
+    function abrirCarrinho() {
+      document.getElementById('cartModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharCarrinho() {
+      document.getElementById('cartModal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function finalizarPedido() {
+      if (carrinho.length === 0) {
+        alert('Carrinho vazio!');
+        return;
+      }
+
+      const pagamento = document.querySelector('input[name="payment"]:checked').value;
+      const pagamentoTexto = {
+        'pix': 'Pix',
+        'credito': 'Cartão de Crédito',
+        'boleto': 'Boleto Bancário',
+        'transferencia': 'Transferência Bancária'
+      }[pagamento];
+
+      let mensagem = '*🏗️ PEDIDO - INOVA CONSTRUÇÃO*%0A%0A';
+      
+      carrinho.forEach(item => {
+        const subtotal = item.preco * item.quantidade;
+        mensagem += `• ${item.quantidade}x ${item.nome}%0A`;
+        mensagem += `  R$ ${item.preco.toFixed(2)} / ${item.unidade} = R$ ${subtotal.toFixed(2)}%0A%0A`;
+      });
+
+      const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+      mensagem += `*💰 Total: R$ ${total.toFixed(2)}*%0A`;
+      mensagem += `*💳 Pagamento: ${pagamentoTexto}*`;
+
+      const telefone = '5599999999999';
+      window.open(`https://wa.me/${telefone}?text=${mensagem}`, '_blank');
+    }
+
+    function abrirAdmin() {
+      const senha = prompt('🔐 Área Restrita\n\nDigite a senha de administrador:');
+      if (senha === 'inova2026') {
+        document.getElementById('admin').style.display = 'block';
+        document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+      } else if (senha) {
+        alert('❌ Senha incorreta!');
+      }
+    }
+
+    // Fechar modal clicando fora
+    window.onclick = function(event) {
+      const modal = document.getElementById('cartModal');
+      if (event.target === modal) {
+        fecharCarrinho();
+      }
+    }
+
+    // Inicializar
+    renderProdutos();
+  </script>
+
+</body>
+</html>
